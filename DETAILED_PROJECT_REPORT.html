@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience India – Detailed Project Report</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --saffron: #FF671F;
+      --green: #046A38;
+      --navy: #0B1F3A;
+      --gold: #F4A623;
+      --light: #FDF8F3;
+      --card: #FFFFFF;
+      --text: #1a1a2e;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 50%, var(--green) 100%);
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "🇮🇳";
+      position: absolute;
+      font-size: 300px;
+      opacity: .04;
+      top: -40px;
+      right: -40px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, .75);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 12px;
+      padding: 14px 22px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero-meta-item .label {
+      font-size: .72rem;
+      opacity: .7;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .hero-meta-item .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    .section+.section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-num {
+      display: inline-block;
+      background: var(--saffron);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 36px;
+    }
+
+    /* ── IMAGE BLOCK ── */
+    .img-block {
+      background: linear-gradient(135deg, #e8f0fe 0%, #f1f5fb 100%);
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      margin: 28px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .img-block img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .img-block.empty::before {
+      content: "📸";
+      font-size: 48px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .img-block.empty p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .img-caption {
+      font-size: .82rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ── GRID LAYOUTS ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media(max-width: 768px) {
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    /* ── TECH TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    thead th:first-child {
+      border-radius: 10px 0 0 0;
+    }
+
+    thead th:last-child {
+      border-radius: 0 10px 0 0;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: .73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-public {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-admin {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-get {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-post {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-put {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .badge-delete {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* ── STAT BOXES ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media(max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+      transition: transform .2s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--saffron);
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ── TIMELINE / FLOW ── */
+    .flow {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 140px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      position: relative;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 6px;
+    }
+
+    .flow-step .step-icon {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .flow-step .step-label {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* ── FEATURE LIST ── */
+    .feature-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media(max-width:600px) {
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: .88rem;
+    }
+
+    .feature-list li .fi {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* ── CODE BLOCK ── */
+    pre {
+      background: var(--navy);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+      font-size: .83rem;
+      line-height: 1.7;
+      margin: 20px 0;
+    }
+
+    code {
+      font-family: 'Fira Code', 'Courier New', monospace;
+    }
+
+    .kw {
+      color: #93c5fd;
+    }
+
+    .str {
+      color: #86efac;
+    }
+
+    .cmt {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, .6);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: .85rem;
+    }
+
+    .footer strong {
+      color: var(--gold);
+    }
+
+    /* ── NAV ── */
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin: 40px auto;
+      max-width: 780px;
+    }
+
+    .toc h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      color: var(--saffron);
+    }
+
+    .toc ol li {
+      margin-bottom: 6px;
+    }
+
+    .toc ol li a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .toc ol li a:hover {
+      color: var(--saffron);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold), var(--green));
+      border: none;
+      border-radius: 4px;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════ HERO ════════════════════════════ -->
+  <header class="hero">
+    <div class="hero-badge">📋 Detailed Project Report</div>
+    <h1>Experience <span>India</span><br />Destination Explorer</h1>
+    <p>A full-stack, monorepo web application for exploring, managing, and discovering curated travel destinations
+      across India.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="label">Type</div>
+        <div class="value">Full-Stack Web App</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Architecture</div>
+        <div class="value">Monorepo</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Date</div>
+        <div class="value">March 2026</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Status</div>
+        <div class="value">🟢 Active Dev</div>
+      </div>
+    </div>
+  </header>
+  <hr class="divider" />
+
+  <!-- ════════════════════════════ TOC ════════════════════════════ -->
+  <div class="container">
+    <nav class="toc">
+      <h2>📑 Table of Contents</h2>
+      <ol>
+        <li><a href="#overview">Project Overview</a></li>
+        <li><a href="#design">UI Design & Screenshots</a></li>
+        <li><a href="#techstack">Technology Stack</a></li>
+        <li><a href="#architecture">System Architecture</a></li>
+        <li><a href="#structure">Directory Structure</a></li>
+        <li><a href="#database">Database Schema</a></li>
+        <li><a href="#api">API Endpoints</a></li>
+        <li><a href="#pages">Frontend Pages & Components</a></li>
+        <li><a href="#auth">Authentication & Security</a></li>
+        <li><a href="#features">Key Features</a></li>
+        <li><a href="#stats">Project Statistics</a></li>
+        <li><a href="#deployment">Deployment</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ════════════════════════════ 1. OVERVIEW ════════════════════════════ -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-sub">What Experience India is and who it's built for</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">🌏</div>
+          <h3>User-Facing Platform</h3>
+          <p>Allows travellers to browse curated Indian destinations, read detailed histories, explore food spots and
+            hostels, view gallery images, and submit reviews — all with smooth GSAP animations.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Admin Control Panel</h3>
+          <p>A fully protected admin dashboard for managing destinations, food spots, hostels, and moderating user
+            reviews — with a live analytics dashboard powered by Recharts.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏗️</div>
+          <h3>Monorepo Architecture</h3>
+          <p>Client and server live in a single npm workspaces-based monorepo, sharing types and configuration, allowing
+            atomic commits across the full stack.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐳</div>
+          <h3>Docker Ready</h3>
+          <p>A <code>docker-compose.yml</code> orchestrates React client, Express API server, and MongoDB — making local
+            development and deployment trivially reproducible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 2. DESIGN / SCREENSHOTS ════════════════════════════ -->
+  <section class="section" id="design">
+    <div class="container">
+      <div class="section-num">02</div>
+      <h2 class="section-title">UI Design & Screenshots</h2>
+      <p class="section-sub">Visual walkthrough of the application interface</p>
+
+      <!-- HOME PAGE -->
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:8px;">🏠 Home Page – Hero Section</h3>
+      <div class="img-block" id="img-hero">
+        <img src="./assets/hero-section.png" alt="Hero Section" />
+      </div>
+      <p class="img-caption">Fig 1 – Hero Section with animated headline, CTA buttons, and destination preview cards</p>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">🗂️ Home Page – Category
+        Explorer</h3>
+      <div class="img-block" id="img-categories">
+        <img src="./assets/category-explorer.png" alt="Category Explorer" />
+      </div>
+      <p class="img-caption">Fig 2 – Interactive category cards (History, Adventure, Nature, Spiritual, etc.)</p>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">⭐ Home Page – Featured
+        Destinations</h3>
+      <div class="img-block" id="img-featured">
+        <img src="./assets/featured-destinations.png" alt="Featured Destinations" />
+      </div>
+      <p class="img-caption">Fig 3 – Featured destination cards with rating, location, and quick-view</p>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">🗺️ Destinations Browse Page
+      </h3>
+      <div class="img-block" id="img-browse">
+        <img src="./assets/destinations-browse.png" alt="All Destinations Browse Page" />
+      </div>
+      <p class="img-caption">Fig 4 – All destinations with filter by category and sort by rating / name</p>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">📍 Destination Detail Page</h3>
+      <div class="img-block" id="img-detail-overview">
+        <img src="./assets/dest-detail-overview.jpg" alt="Destination Overview" />
+      </div>
+
+
+
+      <h4 style="font-size:1rem;font-weight:600;color:var(--navy);margin:24px 0 8px;">💬 Destination Reviews</h4>
+      <div class="img-block" id="img-detail-reviews">
+        <img src="./assets/dest-detail-5-reviews.png" alt="Destination Reviews" />
+      </div>
+      <p class="img-caption">Fig 5 – Full destination view: history, mystery, gallery, food spots, hostels, reviews</p>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">📊 Admin – Dashboard Overview
+      </h3>
+      <div class="img-block" id="img-admin-dashboard">
+        <div class="empty">
+          <span>📸</span>
+          <p><strong>Admin Dashboard Screenshot</strong></p>
+        </div>
+      </div>
+      <p class="img-caption">Fig 6 – Admin dashboard with stats cards and Recharts analytics charts</p>
+
+      <div class="grid-2" style="margin-top:28px;">
+        <div>
+          <h3 style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px;">🏕️ Destinations Manager</h3>
+          <div class="img-block" id="img-dest-manager">
+            <div class="empty">
+              <span>📸</span>
+              <p>Admin – Destinations CRUD</p>
+            </div>
+          </div>
+          <p class="img-caption">Fig 7 – Create, edit, delete destinations</p>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px;">💬 Reviews Manager</h3>
+          <div class="img-block" id="img-reviews-manager">
+            <div class="empty">
+              <span>📸</span>
+              <p>Admin – Review Moderation</p>
+            </div>
+          </div>
+          <p class="img-caption">Fig 8 – Approve / delete user reviews</p>
+        </div>
+      </div>
+
+      <!-- WRITE A REVIEW FORM -->
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:32px 0 8px;">✍️ Write a Review Form</h3>
+      <div class="img-block" id="img-review-form">
+        <div class="empty">
+          <span>📸</span>
+          <p><strong>Write Review Form Screenshot</strong></p>
+        </div>
+      </div>
+      <p class="img-caption">Fig 9 – Toggleable user review form with destination dropdown, star rating, and submit</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 3. TECH STACK ════════════════════════════ -->
+  <section class="section" id="techstack">
+    <div class="container">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Technology Stack</h2>
+      <p class="section-sub">All libraries, frameworks, and tools used in production</p>
+
+      <h3 style="margin-bottom:12px;font-size:1rem;color:var(--navy);">⚛️ Frontend (<code>apps/client</code>)</h3>
+      <table style="margin-bottom:32px;">
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Version</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>React</td>
+            <td>19.2.0</td>
+            <td>UI rendering library</td>
+          </tr>
+          <tr>
+            <td>TypeScript</td>
+            <td>~5.9.3</td>
+            <td>Static type safety</td>
+          </tr>
+          <tr>
+            <td>Vite</td>
+            <td>7.2.4</td>
+            <td>Build tool & dev server (HMR)</td>
+          </tr>
+          <tr>
+            <td>Tailwind CSS</td>
+            <td>3.4.19</td>
+            <td>Utility-first styling</td>
+          </tr>
+          <tr>
+            <td>React Router DOM</td>
+            <td>7.13.0</td>
+            <td>Client-side routing</td>
+          </tr>
+          <tr>
+            <td>Radix UI</td>
+            <td>Various</td>
+            <td>Accessible headless UI primitives</td>
+          </tr>
+          <tr>
+            <td>Lucide React</td>
+            <td>0.562.0</td>
+            <td>Icon library (500+ SVG icons)</td>
+          </tr>
+          <tr>
+            <td>GSAP</td>
+            <td>3.14.2</td>
+            <td>Premium timeline animations</td>
+          </tr>
+          <tr>
+            <td>Recharts</td>
+            <td>2.15.4</td>
+            <td>Admin dashboard charts</td>
+          </tr>
+          <tr>
+            <td>Zod</td>
+            <td>4.3.5</td>
+            <td>Runtime schema validation</td>
+          </tr>
+          <tr>
+            <td>React Hook Form</td>
+            <td>7.70.0</td>
+            <td>Performant form management</td>
+          </tr>
+          <tr>
+            <td>Sonner</td>
+            <td>2.0.7</td>
+            <td>Toast notifications</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-bottom:12px;font-size:1rem;color:var(--navy);">🟢 Backend (<code>apps/server</code>)</h3>
+      <table style="margin-bottom:32px;">
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Version</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Node.js</td>
+            <td>18+</td>
+            <td>JavaScript runtime</td>
+          </tr>
+          <tr>
+            <td>Express.js</td>
+            <td>4.19.2</td>
+            <td>REST API web framework</td>
+          </tr>
+          <tr>
+            <td>MongoDB + Mongoose</td>
+            <td>8.2.4</td>
+            <td>NoSQL database & ODM</td>
+          </tr>
+          <tr>
+            <td>jsonwebtoken</td>
+            <td>9.0.2</td>
+            <td>JWT authentication tokens</td>
+          </tr>
+          <tr>
+            <td>bcryptjs</td>
+            <td>2.4.3</td>
+            <td>Password hashing (salt=10)</td>
+          </tr>
+          <tr>
+            <td>Multer</td>
+            <td>Latest</td>
+            <td>File / image upload middleware</td>
+          </tr>
+          <tr>
+            <td>dotenv</td>
+            <td>16.4.5</td>
+            <td>Environment variable management</td>
+          </tr>
+          <tr>
+            <td>Nodemon</td>
+            <td>3.1.0</td>
+            <td>Dev hot-reloading</td>
+          </tr>
+          <tr>
+            <td>cors</td>
+            <td>Latest</td>
+            <td>Cross-origin request handling</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-bottom:12px;font-size:1rem;color:var(--navy);">🐳 DevOps & Tooling</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Docker Compose</td>
+            <td>Multi-container local orchestration (client + server + mongo)</td>
+          </tr>
+          <tr>
+            <td>npm Workspaces</td>
+            <td>Monorepo dependency management</td>
+          </tr>
+          <tr>
+            <td>Git + .gitignore</td>
+            <td>Version control (ignores node_modules, .env, uploads)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 4. ARCHITECTURE ════════════════════════════ -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-num">04</div>
+      <h2 class="section-title">System Architecture</h2>
+      <p class="section-sub">How the client, server, and database interact</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="step-icon">🌐</span>Browser<div class="step-label">React SPA</div>
+        </div>
+        <div class="flow-step"><span class="step-icon">🔀</span>React Router<div class="step-label">Client-side routing
+          </div>
+        </div>
+        <div class="flow-step"><span class="step-icon">🖥️</span>Express API<div class="step-label">:5000 REST</div>
+        </div>
+        <div class="flow-step"><span class="step-icon">🔐</span>Auth Middleware<div class="step-label">JWT protect</div>
+        </div>
+        <div class="flow-step"><span class="step-icon">🍃</span>Mongoose ODM<div class="step-label">Model layer</div>
+        </div>
+        <div class="flow-step"><span class="step-icon">🗄️</span>MongoDB<div class="step-label">Data store</div>
+        </div>
+      </div>
+
+      <pre><code><span class="cmt"># Request flow (protected admin route)</span>
+Browser
+  → <span class="kw">React Router</span> (client-side guard checks AdminContext)
+  → <span class="kw">Express</span> POST/PUT/DELETE /api/destinations
+  → <span class="kw">authMiddleware</span> (verifies JWT from Authorization header)
+  → <span class="kw">adminMiddleware</span> (checks role === 'admin')
+  → <span class="kw">Mongoose</span> model operation
+  → <span class="kw">MongoDB</span> read/write
+  → JSON response back to client</code></pre>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 5. DIRECTORY ════════════════════════════ -->
+  <section class="section" id="structure">
+    <div class="container">
+      <div class="section-num">05</div>
+      <h2 class="section-title">Directory Structure</h2>
+      <p class="section-sub">Full monorepo file layout</p>
+      <pre><code>experinace india/
+└── app/
+    ├── <span class="kw">package.json</span>              <span class="cmt"># Root npm workspaces config</span>
+    ├── <span class="kw">docker-compose.yml</span>        <span class="cmt"># 3-service Docker stack</span>
+    ├── README.md
+    ├── ADMIN_PANEL_FEATURES.md
+    ├── TESTING_GUIDE.md
+    └── apps/
+        ├── <span class="kw">client/</span>               <span class="cmt"># React + Vite Frontend</span>
+        │   ├── src/
+        │   │   ├── app/              <span class="cmt"># App.tsx, main.tsx, providers/</span>
+        │   │   ├── features/
+        │   │   │   ├── admin/        <span class="cmt"># 6 admin page components</span>
+        │   │   │   ├── auth/         <span class="cmt"># AdminLoginPage</span>
+        │   │   │   ├── destinations/ <span class="cmt"># DestinationsPage, DetailPage</span>
+        │   │   │   └── home/         <span class="cmt"># 6 home sections</span>
+        │   │   └── shared/
+        │   │       ├── ui/           <span class="cmt"># 59 reusable Radix UI components</span>
+        │   │       ├── data/         <span class="cmt"># destinations.ts static seed</span>
+        │   │       ├── hooks/        <span class="cmt"># use-mobile.ts</span>
+        │   │       ├── types/        <span class="cmt"># TypeScript type definitions</span>
+        │   │       └── utils/        <span class="cmt"># Utility functions</span>
+        │   ├── tailwind.config.js
+        │   ├── vite.config.ts
+        │   └── tsconfig.json
+        └── <span class="kw">server/</span>               <span class="cmt"># Node.js + Express Backend</span>
+            ├── src/
+            │   ├── server.js         <span class="cmt"># App entry, middleware setup</span>
+            │   ├── config/db.js      <span class="cmt"># Mongoose connection</span>
+            │   ├── middlewares/      <span class="cmt"># protect + admin JWT guards</span>
+            │   ├── modules/
+            │   │   ├── auth/         <span class="cmt"># User model + login route</span>
+            │   │   └── destinations/ <span class="cmt"># Destination model + all routes</span>
+            │   └── seed/             <span class="cmt"># DB seed scripts</span>
+            ├── uploads/              <span class="cmt"># Multer image storage</span>
+            └── .env</code></pre>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 6. DATABASE ════════════════════════════ -->
+  <section class="section" id="database">
+    <div class="container">
+      <div class="section-num">06</div>
+      <h2 class="section-title">Database Schema Design</h2>
+      <p class="section-sub">MongoDB collections with Mongoose ODM — embedded document pattern</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">👤</div>
+          <h3>User Model</h3>
+          <table style="margin-top:12px;font-size:.82rem;">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>username</td>
+                <td>String</td>
+                <td>Required, Unique</td>
+              </tr>
+              <tr>
+                <td>password</td>
+                <td>String</td>
+                <td>bcrypt hashed (salt 10)</td>
+              </tr>
+              <tr>
+                <td>role</td>
+                <td>String</td>
+                <td>Default: "admin"</td>
+              </tr>
+              <tr>
+                <td>timestamps</td>
+                <td>Auto</td>
+                <td>createdAt / updatedAt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-icon">📍</div>
+          <h3>Destination Model</h3>
+          <table style="margin-top:12px;font-size:.82rem;">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>name</td>
+                <td>String</td>
+                <td>Required</td>
+              </tr>
+              <tr>
+                <td>tagline</td>
+                <td>String</td>
+                <td>Promotional text</td>
+              </tr>
+              <tr>
+                <td>location</td>
+                <td>String</td>
+                <td>Required</td>
+              </tr>
+              <tr>
+                <td>category</td>
+                <td>String</td>
+                <td>Default: "history"</td>
+              </tr>
+              <tr>
+                <td>rating</td>
+                <td>Number</td>
+                <td>0–5 scale</td>
+              </tr>
+              <tr>
+                <td>gallery</td>
+                <td>[String]</td>
+                <td>Array of image URLs</td>
+              </tr>
+              <tr>
+                <td>foodSpots</td>
+                <td>[FoodSpot]</td>
+                <td>Embedded sub-docs</td>
+              </tr>
+              <tr>
+                <td>hostels</td>
+                <td>[Hostel]</td>
+                <td>Embedded sub-docs</td>
+              </tr>
+              <tr>
+                <td>reviews</td>
+                <td>[Review]</td>
+                <td>Embedded sub-docs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px;">
+        <div class="card">
+          <div class="card-icon">🍽️</div>
+          <h3>FoodSpot Sub-schema</h3>
+          <p>name · cuisine · rating · priceRange · image · description</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Hostel Sub-schema</h3>
+          <p>name · rating · priceRange · image · amenities[] · description</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>Review Sub-schema</h3>
+          <p>author · rating · date · content · <strong>approved</strong> (Boolean) · avatar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 7. API ENDPOINTS ════════════════════════════ -->
+  <section class="section" id="api">
+    <div class="container">
+      <div class="section-num">07</div>
+      <h2 class="section-title">API Endpoints</h2>
+      <p class="section-sub">18 REST endpoints across 5 resource groups</p>
+
+      <h3 style="margin:0 0 10px;font-size:.95rem;color:var(--navy);">🔐 Auth — <code>/api/auth</code></h3>
+      <table style="margin-bottom:28px;">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Access</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-post">POST</span></td>
+            <td>/api/auth/login</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>Admin login → returns JWT (30-day expiry)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:0 0 10px;font-size:.95rem;color:var(--navy);">📍 Destinations — <code>/api/destinations</code>
+      </h3>
+      <table style="margin-bottom:28px;">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Access</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-get">GET</span></td>
+            <td>/</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>List all (filter by category, sort by rating/name)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-get">GET</span></td>
+            <td>/:id</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>Single destination with all embedded docs</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-post">POST</span></td>
+            <td>/</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Create new destination</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-put">PUT</span></td>
+            <td>/:id</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Update destination</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-delete">DELETE</span></td>
+            <td>/:id</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Delete destination</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:0 0 10px;font-size:.95rem;color:var(--navy);">🍽️ Food Spots | 🏠 Hostels | 💬 Reviews</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Access</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-get">GET</span></td>
+            <td>/food-spots/all</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>All food spots across destinations</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-post">POST</span></td>
+            <td>/:id/food-spots</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Add food spot</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-put">PUT</span></td>
+            <td>/:dId/food-spots/:sId</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Update food spot</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-delete">DELETE</span></td>
+            <td>/:dId/food-spots/:sId</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Delete food spot</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-get">GET</span></td>
+            <td>/hostels/all</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>All hostels across destinations</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-post">POST</span></td>
+            <td>/:id/hostels</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Add hostel</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-put">PUT</span></td>
+            <td>/:dId/hostels/:hId</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Update hostel</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-delete">DELETE</span></td>
+            <td>/:dId/hostels/:hId</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Delete hostel</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-get">GET</span></td>
+            <td>/reviews/all</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>All reviews (filter by approved/rating)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-post">POST</span></td>
+            <td>/:id/reviews</td>
+            <td><span class="badge badge-public">Public</span></td>
+            <td>Submit user review (pending approval)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-put">PUT</span></td>
+            <td>/:dId/reviews/:rId/approve</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Approve a review</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-delete">DELETE</span></td>
+            <td>/:dId/reviews/:rId</td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Delete a review</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 8. PAGES ════════════════════════════ -->
+  <section class="section" id="pages">
+    <div class="container">
+      <div class="section-num">08</div>
+      <h2 class="section-title">Frontend Pages & Components</h2>
+      <p class="section-sub">Feature-first modular React + TypeScript structure</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🌐 Public Pages</h3>
+          <table style="margin-top:12px;font-size:.82rem;">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Route</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HomePage</td>
+                <td>/</td>
+              </tr>
+              <tr>
+                <td>DestinationsPage</td>
+                <td>/destinations</td>
+              </tr>
+              <tr>
+                <td>DestinationDetailPage</td>
+                <td>/destination/:id</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;font-size:.82rem;color:var(--muted);">Home sections: HeroSection, CategoryExplorer,
+            FeaturedDestinations, TestimonialsSection, NewsletterSection</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ Admin Pages (Protected)</h3>
+          <table style="margin-top:12px;font-size:.82rem;">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Route</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AdminLoginPage</td>
+                <td>/admin</td>
+              </tr>
+              <tr>
+                <td>DashboardOverview</td>
+                <td>/admin/dashboard</td>
+              </tr>
+              <tr>
+                <td>DestinationsManager</td>
+                <td>/admin/destinations</td>
+              </tr>
+              <tr>
+                <td>FoodSpotsManager</td>
+                <td>/admin/food-spots</td>
+              </tr>
+              <tr>
+                <td>HostelsManager</td>
+                <td>/admin/hostels</td>
+              </tr>
+              <tr>
+                <td>ReviewsManager</td>
+                <td>/admin/reviews</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>🧩 Shared UI Library — 59 Reusable Components</h3>
+        <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">
+          Built on <strong>Radix UI</strong> primitives for full accessibility. Includes:
+          Button · Card · Dialog · Dropdown Menu · Form · Input · Select · Tabs · Sidebar · Sheet ·
+          Carousel · Chart · Pagination · Badge · Accordion · AlertDialog · Calendar · Skeleton ·
+          Toast (Sonner) · Avatar · Progress · Separator · Tooltip · and 35+ more.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 9. AUTH ════════════════════════════ -->
+  <section class="section" id="auth">
+    <div class="container">
+      <div class="section-num">09</div>
+      <h2 class="section-title">Authentication & Security</h2>
+      <p class="section-sub">JWT-based stateless auth with bcrypt password hashing</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔑</div>
+          <h3>JWT Tokens</h3>
+          <p>30-day expiry tokens signed with <code>JWT_SECRET</code>. Stored in <code>AdminContext</code> in-memory (no
+            localStorage XSS risk).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>bcrypt Hashing</h3>
+          <p>Passwords hashed on save via pre-save Mongoose hook. Salt rounds = 10. Compare via
+            <code>matchPassword()</code> method.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Route Guards</h3>
+          <p><code>protect</code> middleware verifies JWT. <code>admin</code> middleware then checks
+            <code>role === 'admin'</code>. Both applied to all mutating routes.</p>
+        </div>
+      </div>
+
+      <pre style="margin-top:24px;"><code><span class="cmt">// Auth flow</span>
+<span class="kw">POST</span> /api/auth/login  { username, password }
+  → Find user in MongoDB
+  → bcrypt.compare(password, user.password)
+  → jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: <span class="str">'30d'</span> })
+  → Return { _id, username, role, token }
+
+<span class="cmt">// Protected request</span>
+<span class="kw">Authorization: Bearer &lt;token&gt;</span>
+  → authMiddleware → jwt.verify(token, JWT_SECRET)
+  → req.user = found user from DB
+  → Next middleware / controller</code></pre>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 10. FEATURES ════════════════════════════ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-num">10</div>
+      <h2 class="section-title">Key Features</h2>
+      <p class="section-sub">Everything the application does, at a glance</p>
+
+      <h3 style="margin-bottom:14px;font-size:1rem;color:var(--navy);">🌐 User-Facing</h3>
+      <ul class="feature-list">
+        <li><span class="fi">🏔️</span>Browse curated Indian destinations with rich details</li>
+        <li><span class="fi">🔍</span>Filter by category, sort by rating or name</li>
+        <li><span class="fi">📖</span>Detailed pages: history, mystery, full gallery</li>
+        <li><span class="fi">🍽️</span>Discover nearby food spots per destination</li>
+        <li><span class="fi">🏠</span>Browse hostels & accommodations nearby</li>
+        <li><span class="fi">⭐</span>Submit reviews (pending admin approval)</li>
+        <li><span class="fi">📱</span>Fully responsive for mobile, tablet, desktop</li>
+        <li><span class="fi">✨</span>GSAP-powered premium animations & transitions</li>
+        <li><span class="fi">📧</span>Newsletter subscription section</li>
+        <li><span class="fi">💬</span>Testimonials section with write-review form</li>
+      </ul>
+
+      <h3 style="margin:32px 0 14px;font-size:1rem;color:var(--navy);">🛠️ Admin Panel</h3>
+      <ul class="feature-list">
+        <li><span class="fi">📊</span>Analytics dashboard with Recharts charts</li>
+        <li><span class="fi">📍</span>Full CRUD for destinations</li>
+        <li><span class="fi">🍽️</span>Add/edit/delete food spots per destination</li>
+        <li><span class="fi">🏠</span>Add/edit/delete hostels per destination</li>
+        <li><span class="fi">💬</span>Review moderation (approve / delete)</li>
+        <li><span class="fi">🔎</span>Search, filter, sort across all entities</li>
+        <li><span class="fi">🖼️</span>Image & gallery management via Multer uploads</li>
+        <li><span class="fi">⚠️</span>Confirmation dialogs for all destructive actions</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 11. STATS ════════════════════════════ -->
+  <section class="section" id="stats">
+    <div class="container">
+      <div class="section-num">11</div>
+      <h2 class="section-title">Project Statistics</h2>
+      <p class="section-sub">Numbers that define the scale of this project</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">74</div>
+          <div class="stat-label">Total React Components</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">18</div>
+          <div class="stat-label">REST API Endpoints</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">59</div>
+          <div class="stat-label">Shared UI Components</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Admin Panel Pages</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Public Pages</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">DB Collections</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Embedded Sub-schemas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">~55</div>
+          <div class="stat-label">NPM Dependencies</div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Architecture Pattern</td>
+              <td>Monorepo (npm workspaces)</td>
+            </tr>
+            <tr>
+              <td>Frontend Pattern</td>
+              <td>Feature-first modular</td>
+            </tr>
+            <tr>
+              <td>Backend Pattern</td>
+              <td>Module-based MVC</td>
+            </tr>
+            <tr>
+              <td>Auth Method</td>
+              <td>JWT + bcrypt</td>
+            </tr>
+            <tr>
+              <td>Image Uploads</td>
+              <td>Multer (server/uploads/)</td>
+            </tr>
+            <tr>
+              <td>Containerization</td>
+              <td>Docker Compose (3 services)</td>
+            </tr>
+            <tr>
+              <td>UI Primitives</td>
+              <td>Radix UI (accessible)</td>
+            </tr>
+            <tr>
+              <td>Animation Library</td>
+              <td>GSAP 3.14.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ 12. DEPLOYMENT ════════════════════════════ -->
+  <section class="section" id="deployment">
+    <div class="container">
+      <div class="section-num">12</div>
+      <h2 class="section-title">Deployment Architecture</h2>
+      <p class="section-sub">Development and production environment setup</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Development Mode</h3>
+          <pre style="margin-top:12px;font-size:.78rem;background:#0B1F3A;padding:14px;border-radius:8px;"><code><span class="cmt"># Install all workspace deps</span>
+npm install
+
+<span class="cmt"># Run both dev servers</span>
+npm run dev:client   <span class="cmt"># Vite HMR :5173</span>
+npm run dev:server   <span class="cmt"># Nodemon :5000</span></code></pre>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐳</div>
+          <h3>Production (Docker)</h3>
+          <pre style="margin-top:12px;font-size:.78rem;background:#0B1F3A;padding:14px;border-radius:8px;"><code><span class="cmt"># Build & start all services</span>
+docker-compose up --build
+
+<span class="cmt"># Services:</span>
+client  → :5173  (React)
+server  → :5000  (Express)
+mongo   → :27017 (MongoDB)</code></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>⚙️ Environment Variables (<code>apps/server/.env</code>)</h3>
+        <table style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PORT</td>
+              <td>5000</td>
+              <td>Express server port</td>
+            </tr>
+            <tr>
+              <td>MONGO_URI</td>
+              <td>—</td>
+              <td>MongoDB connection string (Atlas or local)</td>
+            </tr>
+            <tr>
+              <td>JWT_SECRET</td>
+              <td>—</td>
+              <td>Secret key for JWT signing</td>
+            </tr>
+            <tr>
+              <td>NODE_ENV</td>
+              <td>development</td>
+              <td>Environment mode</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+  <footer class="footer">
+    <p>
+      <strong>Experience India – Destination Explorer</strong><br />
+      Full-Stack Monorepo · React 19 + Express + MongoDB · March 2026<br />
+      <span style="font-size:.75rem;opacity:.6;">Detailed Project Report — Auto-generated from source code
+        analysis</span>
+    </p>
+  </footer>
+
+</body>
+
+</html>
